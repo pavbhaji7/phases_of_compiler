@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiler Explorer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Compiler Explorer</h1>
+            <div id="language-badge" class="badge">Awaiting Input</div>
+        </div>
+        <button id="compile-btn" class="btn-primary">Compile Code</button>
+    </header>
+
+    <main class="app-container">
+        <!-- Left Pane: Input -->
+        <section class="input-pane pane">
+            <div class="pane-header">
+                <h2>Source Code</h2>
+            </div>
+            <textarea id="code-input" placeholder="Enter C/C++/Java/Python code here..." spellcheck="false">int main() {
+    int a = 10;
+    int b = 20;
+    int c = a + b;
+    return c;
+}</textarea>
+        </section>
+
+        <!-- Right Pane: Pipeline Output -->
+        <section class="output-pane pane">
+            <div class="pane-header">
+                <h2>Pipeline Results</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="tab-tokens">Tokens</button>
+                    <button class="tab-btn" data-target="tab-tac">TAC</button>
+                    <button class="tab-btn" data-target="tab-opt-tac">Opt. TAC</button>
+                    <button class="tab-btn" data-target="tab-assembly">Assembly</button>
+                </div>
+            </div>
+            
+            <!-- Alerts Area -->
+            <div id="alerts-container" class="alerts"></div>
+
+            <div class="pane-content">
+                <!-- Tokens Tab -->
+                <div id="tab-tokens" class="tab-content active">
+                    <pre id="output-tokens" class="code-output">Run compile to see lexical tokens.</pre>
+                </div>
+
+                <!-- TAC Tab -->
+                <div id="tab-tac" class="tab-content">
+                    <pre id="output-tac" class="code-output">Run compile to see Three-Address Code.</pre>
+                </div>
+
+                <!-- Optimized TAC Tab -->
+                <div id="tab-opt-tac" class="tab-content">
+                    <div id="opt-stats" class="stats-bar"></div>
+                    <pre id="output-opt-tac" class="code-output">Run compile to see Optimized TAC.</pre>
+                </div>
+
+                <!-- Assembly Tab -->
+                <div id="tab-assembly" class="tab-content">
+                    <pre id="output-assembly" class="code-output">Run compile to see final Assembly.</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
